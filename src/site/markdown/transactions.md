@@ -38,7 +38,7 @@ Note that the `DataSource` specified for the transaction manager **must** be the
 ## Container Managed Transactions
 
 If you are using a JEE container and would like Spring to participate in container managed transactions (CMT), then Spring should be configured with a `JtaTransactionManager` or one of its container specific subclasses.
-The easiest way to do this is to use the Spring transaction namespace or the `JtaTransactionManagerFactoryBean`:
+Use the Spring transaction namespace in XML or define a `JtaTransactionManager` bean directly in Java.
 
 ```xml
 <tx:jta-transaction-manager />
@@ -49,7 +49,7 @@ The easiest way to do this is to use the Spring transaction namespace or the `Jt
 public class DataSourceConfig {
   @Bean
   public JtaTransactionManager transactionManager() {
-    return new JtaTransactionManagerFactoryBean().getObject();
+    return new JtaTransactionManager();
   }
 }
 ```
