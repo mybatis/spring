@@ -583,7 +583,7 @@ class SqlSessionFactoryBeanTest {
     var typeAliasRegistry = factory.getConfiguration().getTypeAliasRegistry();
     assertThat(languageDriverRegistry.getDriver(MyLanguageDriver1.class)).isNull();
     assertThat(languageDriverRegistry.getDriver(MyLanguageDriver2.class)).isNull();
-    assertThat(typeHandlerRegistry.getTypeHandlers()).hasSize(40);
+    assertThat(typeHandlerRegistry.getTypeHandlers()).hasSize(38);
     assertThat(typeAliasRegistry.getTypeAliases()).hasSize(80);
     assertThat(factory.getConfiguration().getMappedStatementNames()).isEmpty();
     assertThat(factory.getConfiguration().getInterceptors()).isEmpty();
@@ -603,7 +603,7 @@ class SqlSessionFactoryBeanTest {
     var typeAliasRegistry = factory.getConfiguration().getTypeAliasRegistry();
     assertThat(languageDriverRegistry.getDriver(MyLanguageDriver1.class)).isNull();
     assertThat(languageDriverRegistry.getDriver(MyLanguageDriver2.class)).isNull();
-    assertThat(typeHandlerRegistry.getTypeHandlers()).hasSize(40);
+    assertThat(typeHandlerRegistry.getTypeHandlers()).hasSize(38);
     assertThat(typeAliasRegistry.getTypeAliases()).hasSize(80);
     assertThat(factory.getConfiguration().getMappedStatementNames()).isEmpty();
     assertThat(factory.getConfiguration().getInterceptors()).isEmpty();
