@@ -66,7 +66,6 @@ import org.mybatis.spring.type.TypeHandlerFactory;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
 class SqlSessionFactoryBeanTest {
 
@@ -349,8 +348,7 @@ class SqlSessionFactoryBeanTest {
   @Test
   void testSingleResourcePatternMapperLocationReportsResolutionHint() {
     setupFactoryBean();
-    var resolver = new PathMatchingResourcePatternResolver();
-    var resource = resolver.getResource("classpath*:org/mybatis/spring/*Mapper.xml");
+    var resource = new ClassPathResource("org/mybatis/spring/*Mapper.xml");
     factoryBean.setMapperLocations(resource);
 
     var exception = assertThrows(IOException.class, factoryBean::getObject);
