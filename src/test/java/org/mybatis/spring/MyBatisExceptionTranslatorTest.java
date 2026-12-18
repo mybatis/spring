@@ -20,8 +20,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.times;
 
-import com.mockrunner.mock.jdbc.MockDataSource;
-
 import java.sql.SQLException;
 
 import org.apache.ibatis.exceptions.PersistenceException;
@@ -34,10 +32,11 @@ class MyBatisExceptionTranslatorTest {
 
   @Test
   void shouldNonPersistenceExceptionBeTranslatedToNull() {
-    var mockDataSource = new MockDataSource();
-    var translator = new MyBatisExceptionTranslator(mockDataSource, false);
+    var sqlExceptionTranslator = Mockito.mock(SQLExceptionTranslator.class);
+    var translator = new MyBatisExceptionTranslator(() -> sqlExceptionTranslator, false);
     var e = translator.translateExceptionIfPossible(new RuntimeException());
     assertNull(e);
+    Mockito.verifyNoInteractions(sqlExceptionTranslator);
   }
 
   @Test
