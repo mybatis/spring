@@ -37,10 +37,10 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.mybatis.spring.mapper.child.MapperChildInterface;
 import org.mybatis.spring.type.DummyMapperFactoryBean;
 import org.springframework.aot.AotDetector;
-import org.springframework.aot.generate.ClassNameGenerator;
 import org.springframework.aot.generate.DefaultGenerationContext;
 import org.springframework.aot.generate.GeneratedFiles;
 import org.springframework.aot.generate.InMemoryGeneratedFiles;
+import org.springframework.aot.generate.NameGenerator;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.beans.factory.config.ConstructorArgumentValues;
@@ -463,7 +463,7 @@ class MapperScannerConfigurerTest {
 
     var generatedFiles = new InMemoryGeneratedFiles();
     var generationContext = new DefaultGenerationContext(
-        new ClassNameGenerator(ClassName.get("org.mybatis.spring.mapper", "MapperScannerConfigurerAotTests")),
+        new NameGenerator(ClassName.get("org.mybatis.spring.mapper", "MapperScannerConfigurerAotTests")),
         generatedFiles);
 
     new ApplicationContextAotGenerator().processAheadOfTime(applicationContext, generationContext);
