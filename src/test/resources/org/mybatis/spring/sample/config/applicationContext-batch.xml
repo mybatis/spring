@@ -25,7 +25,7 @@
      xsi:schemaLocation="
      http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-	<import resource="classpath:org/mybatis/spring/sample/config/applicationContext-infrastructure.xml"/>
+    <import resource="classpath:org/mybatis/spring/sample/config/applicationContext-infrastructure.xml"/>
 
     <!-- To change the default ExecutorType, a custom SqlSessionTemplate is all that is needed. -->
     <bean id="userMapper" class="org.mybatis.spring.mapper.MapperFactoryBean">
