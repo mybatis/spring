@@ -28,124 +28,124 @@
      http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"
      default-autowire="byName">
 
-	<bean id="userTransactionService" class="com.atomikos.icatch.config.UserTransactionServiceImp"
-		init-method="init" destroy-method="shutdownForce">
-		<constructor-arg>
-			<!-- Seems these settings make no difference -->
-			<props>
-				<prop key="com.atomikos.icatch.threaded_2pc">
-					true
-				</prop>
-				<prop key="com.atomikos.icatch.serial_jta_transactions">
-					false
-				</prop>
-			</props>
-		</constructor-arg>
-	</bean>
+  <bean id="userTransactionService" class="com.atomikos.icatch.config.UserTransactionServiceImp"
+    init-method="init" destroy-method="shutdownForce">
+    <constructor-arg>
+      <!-- Seems these settings make no difference -->
+      <props>
+        <prop key="com.atomikos.icatch.threaded_2pc">
+          true
+        </prop>
+        <prop key="com.atomikos.icatch.serial_jta_transactions">
+          false
+        </prop>
+      </props>
+    </constructor-arg>
+  </bean>
 
-	<!-- Construct Atomikos UserTransactionManager, needed to configure Spring -->
-	<bean id="transactionManager" class="com.atomikos.icatch.jta.UserTransactionManager"
-		init-method="init" destroy-method="close" depends-on="userTransactionService">
+  <!-- Construct Atomikos UserTransactionManager, needed to configure Spring -->
+  <bean id="transactionManager" class="com.atomikos.icatch.jta.UserTransactionManager"
+    init-method="init" destroy-method="close" depends-on="userTransactionService">
 
-		<!-- IMPORTANT: disable startup because the userTransactionService above
-			does this -->
-		<property name="startupTransactionService" value="false" />
+    <!-- IMPORTANT: disable startup because the userTransactionService above
+      does this -->
+    <property name="startupTransactionService" value="false" />
 
-		<!-- when close is called, should we force transactions to terminate or
-			not? -->
-		<property name="forceShutdown" value="false" />
-	</bean>
+    <!-- when close is called, should we force transactions to terminate or
+      not? -->
+    <property name="forceShutdown" value="false" />
+  </bean>
 
-	<!-- Also use Atomikos UserTransactionImp, needed to configure Spring -->
-	<bean id="userTransaction" class="com.atomikos.icatch.jta.UserTransactionImp"
-		depends-on="userTransactionService">
-		<property name="transactionTimeout" value="300" />
-	</bean>
+  <!-- Also use Atomikos UserTransactionImp, needed to configure Spring -->
+  <bean id="userTransaction" class="com.atomikos.icatch.jta.UserTransactionImp"
+    depends-on="userTransactionService">
+    <property name="transactionTimeout" value="300" />
+  </bean>
 
-	<!-- Configure the Spring framework to use JTA transactions from Atomikos -->
-	<bean id="JtaTransactionManager"
-		class="org.springframework.transaction.jta.JtaTransactionManager"
-		depends-on="userTransactionService">
-		<property name="transactionManager" ref="transactionManager" />
-		<property name="userTransaction" ref="userTransaction" />
-	</bean>
+  <!-- Configure the Spring framework to use JTA transactions from Atomikos -->
+  <bean id="JtaTransactionManager"
+    class="org.springframework.transaction.jta.JtaTransactionManager"
+    depends-on="userTransactionService">
+    <property name="transactionManager" ref="transactionManager" />
+    <property name="userTransaction" ref="userTransaction" />
+  </bean>
 
-	<tx:annotation-driven transaction-manager="JtaTransactionManager" />
+  <tx:annotation-driven transaction-manager="JtaTransactionManager" />
 
-	<context:component-scan base-package="org.mybatis.spring.submitted.xa" />
+  <context:component-scan base-package="org.mybatis.spring.submitted.xa" />
 
-	<bean id="master" class="com.atomikos.jdbc.AtomikosDataSourceBean"
-		init-method="init" destroy-method="close">
-		<property name="uniqueResourceName" value="masterDBUniqueName" />
-		<property name="xaDataSourceClassName" value="org.hsqldb.jdbc.pool.JDBCXADataSource" />
-		<property name="localTransactionMode" value="true"/>
-		<property name="minPoolSize">
-			<value>1</value>
-		</property>
-		<property name="maxPoolSize">
-			<value>5</value>
-		</property>
-		<property name="xaProperties">
-			<props>
-				<prop key="url">jdbc:hsqldb:mem:masterDB</prop>
-				<prop key="user">SA</prop>
-			</props>
-		</property>
-	</bean>
+  <bean id="master" class="com.atomikos.jdbc.AtomikosDataSourceBean"
+    init-method="init" destroy-method="close">
+    <property name="uniqueResourceName" value="masterDBUniqueName" />
+    <property name="xaDataSourceClassName" value="org.hsqldb.jdbc.pool.JDBCXADataSource" />
+    <property name="localTransactionMode" value="true"/>
+    <property name="minPoolSize">
+      <value>1</value>
+    </property>
+    <property name="maxPoolSize">
+      <value>5</value>
+    </property>
+    <property name="xaProperties">
+      <props>
+        <prop key="url">jdbc:hsqldb:mem:masterDB</prop>
+        <prop key="user">SA</prop>
+      </props>
+    </property>
+  </bean>
 
-	<bean id="slave" class="com.atomikos.jdbc.AtomikosDataSourceBean"
-		init-method="init" destroy-method="close">
-		<property name="uniqueResourceName" value="slaveDBUniqueName" />
-		<property name="xaDataSourceClassName" value="org.hsqldb.jdbc.pool.JDBCXADataSource" />
-		<property name="localTransactionMode" value="true"/>
-		<property name="minPoolSize">
-			<value>1</value>
-		</property>
-		<property name="maxPoolSize">
-			<value>5</value>
-		</property>
-		<property name="xaProperties">
-			<props>
-				<prop key="url">jdbc:hsqldb:mem:slaveDB</prop>
-				<prop key="user">SA</prop>
-			</props>
-		</property>
-	</bean>
+  <bean id="slave" class="com.atomikos.jdbc.AtomikosDataSourceBean"
+    init-method="init" destroy-method="close">
+    <property name="uniqueResourceName" value="slaveDBUniqueName" />
+    <property name="xaDataSourceClassName" value="org.hsqldb.jdbc.pool.JDBCXADataSource" />
+    <property name="localTransactionMode" value="true"/>
+    <property name="minPoolSize">
+      <value>1</value>
+    </property>
+    <property name="maxPoolSize">
+      <value>5</value>
+    </property>
+    <property name="xaProperties">
+      <props>
+        <prop key="url">jdbc:hsqldb:mem:slaveDB</prop>
+        <prop key="user">SA</prop>
+      </props>
+    </property>
+  </bean>
 
-	<jdbc:initialize-database data-source="master">
-		<jdbc:script
-			location="classpath:org/mybatis/spring/submitted/xa/database-schema.sql" />
-	</jdbc:initialize-database>
+  <jdbc:initialize-database data-source="master">
+    <jdbc:script
+      location="classpath:org/mybatis/spring/submitted/xa/database-schema.sql" />
+  </jdbc:initialize-database>
 
-	<jdbc:initialize-database data-source="slave">
-		<jdbc:script
-			location="classpath:org/mybatis/spring/submitted/xa/database-schema.sql" />
-	</jdbc:initialize-database>
+  <jdbc:initialize-database data-source="slave">
+    <jdbc:script
+      location="classpath:org/mybatis/spring/submitted/xa/database-schema.sql" />
+  </jdbc:initialize-database>
 
-	<bean id="sqlSessionFactoryMaster" class="org.mybatis.spring.SqlSessionFactoryBean">
-		<property name="databaseIdProvider">
-			<null />
-		</property>
-		<property name="dataSource" ref="master" />
-		<property name="typeAliasesPackage" value="org.mybatis.jpetstore.domain" />
-	</bean>
+  <bean id="sqlSessionFactoryMaster" class="org.mybatis.spring.SqlSessionFactoryBean">
+    <property name="databaseIdProvider">
+      <null />
+    </property>
+    <property name="dataSource" ref="master" />
+    <property name="typeAliasesPackage" value="org.mybatis.jpetstore.domain" />
+  </bean>
 
-	<bean id="userMapperMaster" class="org.mybatis.spring.mapper.MapperFactoryBean">
-		<property name="sqlSessionFactory" ref="sqlSessionFactoryMaster" />
-		<property name="mapperInterface" value="org.mybatis.spring.submitted.xa.UserMapper" />
-	</bean>
+  <bean id="userMapperMaster" class="org.mybatis.spring.mapper.MapperFactoryBean">
+    <property name="sqlSessionFactory" ref="sqlSessionFactoryMaster" />
+    <property name="mapperInterface" value="org.mybatis.spring.submitted.xa.UserMapper" />
+  </bean>
 
-	<bean id="sqlSessionFactorySlave" class="org.mybatis.spring.SqlSessionFactoryBean">
-		<property name="databaseIdProvider">
-			<null />
-		</property>
-		<property name="dataSource" ref="slave" />
-		<property name="typeAliasesPackage" value="org.mybatis.jpetstore.domain" />
-	</bean>
+  <bean id="sqlSessionFactorySlave" class="org.mybatis.spring.SqlSessionFactoryBean">
+    <property name="databaseIdProvider">
+      <null />
+    </property>
+    <property name="dataSource" ref="slave" />
+    <property name="typeAliasesPackage" value="org.mybatis.jpetstore.domain" />
+  </bean>
 
-	<bean id="userMapperSlave" class="org.mybatis.spring.mapper.MapperFactoryBean">
-		<property name="sqlSessionFactory" ref="sqlSessionFactorySlave" />
-		<property name="mapperInterface" value="org.mybatis.spring.submitted.xa.UserMapper" />
-	</bean>
+  <bean id="userMapperSlave" class="org.mybatis.spring.mapper.MapperFactoryBean">
+    <property name="sqlSessionFactory" ref="sqlSessionFactorySlave" />
+    <property name="mapperInterface" value="org.mybatis.spring.submitted.xa.UserMapper" />
+  </bean>
 
 </beans>
