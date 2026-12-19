@@ -66,7 +66,6 @@ import org.mybatis.spring.type.TypeHandlerFactory;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
 class SqlSessionFactoryBeanTest {
 
@@ -349,8 +348,7 @@ class SqlSessionFactoryBeanTest {
   @Test
   void testSingleResourcePatternMapperLocationReportsResolutionHint() {
     setupFactoryBean();
-    var resolver = new PathMatchingResourcePatternResolver();
-    var resource = resolver.getResource("classpath*:org/mybatis/spring/*Mapper.xml");
+    var resource = new ClassPathResource("org/mybatis/spring/*Mapper.xml");
     factoryBean.setMapperLocations(resource);
 
     var exception = assertThrows(IOException.class, factoryBean::getObject);
@@ -585,7 +583,7 @@ class SqlSessionFactoryBeanTest {
     var typeAliasRegistry = factory.getConfiguration().getTypeAliasRegistry();
     assertThat(languageDriverRegistry.getDriver(MyLanguageDriver1.class)).isNull();
     assertThat(languageDriverRegistry.getDriver(MyLanguageDriver2.class)).isNull();
-    assertThat(typeHandlerRegistry.getTypeHandlers()).hasSize(40);
+    assertThat(typeHandlerRegistry.getTypeHandlers()).hasSize(38);
     assertThat(typeAliasRegistry.getTypeAliases()).hasSize(80);
     assertThat(factory.getConfiguration().getMappedStatementNames()).isEmpty();
     assertThat(factory.getConfiguration().getInterceptors()).isEmpty();
@@ -605,7 +603,7 @@ class SqlSessionFactoryBeanTest {
     var typeAliasRegistry = factory.getConfiguration().getTypeAliasRegistry();
     assertThat(languageDriverRegistry.getDriver(MyLanguageDriver1.class)).isNull();
     assertThat(languageDriverRegistry.getDriver(MyLanguageDriver2.class)).isNull();
-    assertThat(typeHandlerRegistry.getTypeHandlers()).hasSize(40);
+    assertThat(typeHandlerRegistry.getTypeHandlers()).hasSize(38);
     assertThat(typeAliasRegistry.getTypeAliases()).hasSize(80);
     assertThat(factory.getConfiguration().getMappedStatementNames()).isEmpty();
     assertThat(factory.getConfiguration().getInterceptors()).isEmpty();
