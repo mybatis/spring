@@ -96,22 +96,6 @@
     "optional" : false,
     "integrity" : "sha512:OET2XH8wMy/Mhgh39+/siOowY1x6geFD91fVZI6PHNBmZTU5k49gJKfzJPDLgR2u7aJmIZ73E9fAGgVO1S8+dQ=="
   }, {
-    "groupId" : "org.apache.derby",
-    "artifactId" : "derby",
-    "version" : "10.17.1.0",
-    "scope" : "test",
-    "type" : "jar",
-    "optional" : false,
-    "integrity" : "sha512:LIXwH7vuubvMQR+9toOVoy3yV5NvnB3ZLBHDLzKWINrkstgUo+Aw2UFGyuNS0lyQnMu9d8VRzuiC+9XwCeyYXA=="
-  }, {
-    "groupId" : "org.apache.derby",
-    "artifactId" : "derbyshared",
-    "version" : "10.17.1.0",
-    "scope" : "test",
-    "type" : "jar",
-    "optional" : false,
-    "integrity" : "sha512:gUWr6aeybbAoK3GL3sK7C8K0ynDSFzFXn+28NkzMN8DsH+b61ea+AvYPM2QWea1bQS9PnpIpSB+lPjl1U1PtLg=="
-  }, {
     "groupId" : "org.apiguardian",
     "artifactId" : "apiguardian-api",
     "version" : "1.1.2",
@@ -250,11 +234,11 @@
   }, {
     "groupId" : "org.mybatis",
     "artifactId" : "mybatis",
-    "version" : "3.5.20",
+    "version" : "3.6.0",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:rwO4nIi8L2Z1cInTcKKmVIOuGSAzBsOYBIs/7F2HgLdoCiId/aszN6uAdkz8fpDClNNhw9DbEmujMPCkKQ1UFA=="
+    "integrity" : "sha512:ld5LIzEMMOYdo9+5Sn2rmugaUFyRk9ga+veoTKwteFyzAlth7foho0Vt0RvcbB7mJoYr4/SYjowSNvhQsOi4Dw=="
   }, {
     "groupId" : "org.opentest4j",
     "artifactId" : "opentest4j",
