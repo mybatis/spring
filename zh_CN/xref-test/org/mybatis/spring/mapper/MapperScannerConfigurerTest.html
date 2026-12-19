@@ -45,10 +45,10 @@
 <a class="jxr_linenumber" name="L37" href="#L37">37</a>  <strong class="jxr_keyword">import</strong> org.mybatis.spring.mapper.child.MapperChildInterface;
 <a class="jxr_linenumber" name="L38" href="#L38">38</a>  <strong class="jxr_keyword">import</strong> org.mybatis.spring.type.DummyMapperFactoryBean;
 <a class="jxr_linenumber" name="L39" href="#L39">39</a>  <strong class="jxr_keyword">import</strong> org.springframework.aot.AotDetector;
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <strong class="jxr_keyword">import</strong> org.springframework.aot.generate.ClassNameGenerator;
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  <strong class="jxr_keyword">import</strong> org.springframework.aot.generate.DefaultGenerationContext;
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  <strong class="jxr_keyword">import</strong> org.springframework.aot.generate.GeneratedFiles;
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  <strong class="jxr_keyword">import</strong> org.springframework.aot.generate.InMemoryGeneratedFiles;
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <strong class="jxr_keyword">import</strong> org.springframework.aot.generate.DefaultGenerationContext;
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  <strong class="jxr_keyword">import</strong> org.springframework.aot.generate.GeneratedFiles;
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  <strong class="jxr_keyword">import</strong> org.springframework.aot.generate.InMemoryGeneratedFiles;
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  <strong class="jxr_keyword">import</strong> org.springframework.aot.generate.NameGenerator;
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.NoSuchBeanDefinitionException;
 <a class="jxr_linenumber" name="L45" href="#L45">45</a>  <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.config.BeanDefinition;
 <a class="jxr_linenumber" name="L46" href="#L46">46</a>  <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.config.ConstructorArgumentValues;
@@ -471,7 +471,7 @@
 <a class="jxr_linenumber" name="L463" href="#L463">463</a> 
 <a class="jxr_linenumber" name="L464" href="#L464">464</a>     <strong class="jxr_keyword">var</strong> generatedFiles = <strong class="jxr_keyword">new</strong> InMemoryGeneratedFiles();
 <a class="jxr_linenumber" name="L465" href="#L465">465</a>     <strong class="jxr_keyword">var</strong> generationContext = <strong class="jxr_keyword">new</strong> DefaultGenerationContext(
-<a class="jxr_linenumber" name="L466" href="#L466">466</a>         <strong class="jxr_keyword">new</strong> ClassNameGenerator(ClassName.get(<span class="jxr_string">"org.mybatis.spring.mapper"</span>, <span class="jxr_string">"MapperScannerConfigurerAotTests"</span>)),
+<a class="jxr_linenumber" name="L466" href="#L466">466</a>         <strong class="jxr_keyword">new</strong> NameGenerator(ClassName.get(<span class="jxr_string">"org.mybatis.spring.mapper"</span>, <span class="jxr_string">"MapperScannerConfigurerAotTests"</span>)),
 <a class="jxr_linenumber" name="L467" href="#L467">467</a>         generatedFiles);
 <a class="jxr_linenumber" name="L468" href="#L468">468</a> 
 <a class="jxr_linenumber" name="L469" href="#L469">469</a>     <strong class="jxr_keyword">new</strong> ApplicationContextAotGenerator().processAheadOfTime(applicationContext, generationContext);

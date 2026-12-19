@@ -98,7 +98,7 @@
 <a class="jxr_linenumber" name="L90" href="#L90">90</a>        }
 <a class="jxr_linenumber" name="L91" href="#L91">91</a>        <strong class="jxr_keyword">if</strong> (e.getCause() instanceof SQLException) {
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>          <strong class="jxr_keyword">this</strong>.initExceptionTranslator();
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>          <strong class="jxr_keyword">var</strong> task = e.getMessage() + <span class="jxr_string">"\n"</span>;
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>          <strong class="jxr_keyword">var</strong> task = msg + <span class="jxr_string">"\n"</span>;
 <a class="jxr_linenumber" name="L94" href="#L94">94</a>          <strong class="jxr_keyword">var</strong> se = (SQLException) e.getCause();
 <a class="jxr_linenumber" name="L95" href="#L95">95</a>          <strong class="jxr_keyword">var</strong> dae = <strong class="jxr_keyword">this</strong>.exceptionTranslator.translate(task, <strong class="jxr_keyword">null</strong>, se);
 <a class="jxr_linenumber" name="L96" href="#L96">96</a>          <strong class="jxr_keyword">return</strong> dae != <strong class="jxr_keyword">null</strong> ? dae : <strong class="jxr_keyword">new</strong> UncategorizedSQLException(task, <strong class="jxr_keyword">null</strong>, se);
