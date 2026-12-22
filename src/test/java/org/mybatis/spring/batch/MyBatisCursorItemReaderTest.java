@@ -80,6 +80,42 @@ class MyBatisCursorItemReaderTest {
     itemReader.close();
   }
 
+  @Test
+  void testCloseSessionWhenCursorCloseFails() throws Exception {
+    Mockito.when(this.sqlSessionFactory.openSession(ExecutorType.SIMPLE)).thenReturn(this.sqlSession);
+    Mockito.when(this.sqlSession.selectCursor("selectFoo", Map.of())).thenReturn(this.cursor);
+    Mockito.when(this.cursor.iterator()).thenReturn(List.of().iterator());
+    var failure = new IllegalStateException("cursor close failed");
+    Mockito.doThrow(failure).when(this.cursor).close();
+
+    var itemReader = new MyBatisCursorItemReader<Foo>();
+    itemReader.setSqlSessionFactory(this.sqlSessionFactory);
+    itemReader.setQueryId("selectFoo");
+    itemReader.open(new ExecutionContext());
+
+    Assertions.assertThatThrownBy(itemReader::close).hasCause(failure);
+    Mockito.verify(this.sqlSession).close();
+  }
+
+  @Test
+  void testClosePreservesCursorFailureWhenSessionCloseAlsoFails() throws Exception {
+    Mockito.when(this.sqlSessionFactory.openSession(ExecutorType.SIMPLE)).thenReturn(this.sqlSession);
+    Mockito.when(this.sqlSession.selectCursor("selectFoo", Map.of())).thenReturn(this.cursor);
+    Mockito.when(this.cursor.iterator()).thenReturn(List.of().iterator());
+    var cursorFailure = new IllegalStateException("cursor close failed");
+    var sessionFailure = new IllegalStateException("session close failed");
+    Mockito.doThrow(cursorFailure).when(this.cursor).close();
+    Mockito.doThrow(sessionFailure).when(this.sqlSession).close();
+
+    var itemReader = new MyBatisCursorItemReader<Foo>();
+    itemReader.setSqlSessionFactory(this.sqlSessionFactory);
+    itemReader.setQueryId("selectFoo");
+    itemReader.open(new ExecutionContext());
+
+    Assertions.assertThatThrownBy(itemReader::close).hasCause(cursorFailure);
+    Assertions.assertThat(cursorFailure.getSuppressed()).containsExactly(sessionFailure);
+  }
+
   private List<Object> getFoos() {
     return Arrays.asList(new Foo("foo1"), new Foo("foo2"), new Foo("foo3"));
   }
