@@ -85,13 +85,15 @@ public class MyBatisCursorItemReader<T> extends AbstractItemCountingItemStreamIt
 
   @Override
   protected void doClose() throws Exception {
-    if (cursor != null) {
-      cursor.close();
+    try (var session = sqlSession) {
+      if (cursor != null) {
+        cursor.close();
+      }
+    } finally {
+      cursor = null;
+      sqlSession = null;
+      cursorIterator = null;
     }
-    if (sqlSession != null) {
-      sqlSession.close();
-    }
-    cursorIterator = null;
   }
 
   /**
