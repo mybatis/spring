@@ -180,3 +180,14 @@ If you need to specify an specific `sqlSessionFactory` or `sqlSessionTemplate` n
 <span class="label important">NOTE</span>
 `sqlSessionFactoryBean` and `sqlSessionTemplateBean` properties were the only option available up to MyBatis-Spring 1.0.2 but given that the `MapperScannerConfigurer` runs earlier in the startup process that `PropertyPlaceholderConfigurer` there were frequent errors.
 For that purpose that properties have been deprecated and the new properties `sqlSessionFactoryBeanName` and `sqlSessionTemplateBeanName` are recommended.
+
+### Spring AOT and native images
+
+When Spring AOT processes mapper factory beans, MyBatis-Spring registers runtime
+hints for mapper interfaces, their JDK proxies, adjacent mapper XML resources,
+method parameter and return types, and SQL provider classes. The generated bean
+definitions retain the resolved mapper type for type lookups without initializing
+the factory. Ordinary JVM applications require no additional configuration.
+
+Applications that load XML from other locations or use types discovered only
+at runtime may still need to register their own Spring runtime hints.
