@@ -133,3 +133,25 @@ public class UserService {
 ```
 
 Notice that this code uses a mapper, but it will also work with a `SqlSession`.
+
+### Rolling back to a savepoint
+
+MyBatis's local session cache is not aware of Spring's JDBC savepoints. If a query is
+cached after a savepoint is created, rolling back to that savepoint can leave the
+query result in the session cache. With a `SqlSessionTemplate`, clear the local cache
+for the affected session factory after the rollback and before the next mapper query.
+
+```java
+Object savepoint = txStatus.createSavepoint();
+// Perform work and queries within the transaction.
+txStatus.rollbackToSavepoint(savepoint);
+sqlSessionTemplate.clearCache();
+// Subsequent mapper queries use the cleared local cache.
+```
+
+This applies while the Spring transaction is active. Use the template associated with
+the affected factory if the application has multiple factories. `clearCache()` clears
+the local session cache. If a mapper uses a second-level cache, consider disabling
+it for queries affected by savepoint rollbacks with `useCache="false"` in the mapper
+mapping. Setting `localCacheScope` to `STATEMENT` also avoids reusing local results
+across statements.
